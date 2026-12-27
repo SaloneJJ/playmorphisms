@@ -22,7 +22,9 @@ import V0_FHT_Enum                          # noqa: F401,E402  (catalogue ; impo
 import V0_FHT_PlayMorphisms                 # noqa: E402
 
 COPYRIGHT = "\u00a9 Jean-Jacques Salone 2026"
-_figure = V0_FHT_PlayMorphisms.plt.figure
+import matplotlib.pyplot as _plt             # noqa: E402  (le moteur importe ce meme module dans sa fenetre)
+
+_figure = _plt.figure
 
 
 def _figure_signee(*a, **k):
@@ -32,7 +34,7 @@ def _figure_signee(*a, **k):
     return fig
 
 
-V0_FHT_PlayMorphisms.plt.figure = _figure_signee
+_plt.figure = _figure_signee
 
 if __name__ == "__main__":
     V0_FHT_PlayMorphisms.main()
