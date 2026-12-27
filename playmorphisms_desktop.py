@@ -14,7 +14,7 @@ if sys.stderr is None:
 import V0_FHT_Enum                          # noqa: F401  (catalogue ; import explicite pour PyInstaller)
 import V0_FHT_PlayMorphisms
 
-COPYRIGHT = "\u00a9 Jean-Jacques Salone 2026"
+COPYRIGHT = "\u00a9 Jean-Jacques Salone 2026 \u00b7 noncommercial use only"
 import matplotlib.pyplot as _plt             # noqa: E402  (le moteur importe ce meme module dans sa fenetre)
 
 _figure = _plt.figure

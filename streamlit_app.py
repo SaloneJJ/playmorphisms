@@ -23,6 +23,7 @@ st.set_page_config(page_title="PlayMorphisms — Fractal Hyper-Trees", page_icon
 
 RELEASE = "https://github.com/SaloneJJ/playmorphisms/releases/latest/download/"
 COPYRIGHT = "© Jean-Jacques Salone 2026"
+LICENCE = "https://github.com/SaloneJJ/playmorphisms/blob/main/LICENSE.md"
 MAXF = 300            # images gardees pour la video
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
@@ -43,6 +44,7 @@ T = {
         traj="Trajectoire (pas | morphisme | v | profondeur | |E| | réalisation) :",
         enreg="Enregistrer", png="Image PNG", txt="Résultats (texte)", video="Télécharger la vidéo (GIF)",
         prep_video="Préparer la vidéo (%d images)", tele="Télécharger l'appli",
+        licence="Usage non commercial uniquement",
         tele_btn="Sources Python (.zip)",
         tele_txt="Application autonome, sans rien d'autre à installer. Elle n'est pas signée : à la première ouverture, "
                  "**macOS** la bloque (Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ») "
@@ -76,6 +78,7 @@ T = {
         traj="Trajectory (step | morphism | v | depth | |E| | realization):",
         enreg="Save", png="PNG image", txt="Results (text)", video="Download the video (GIF)",
         prep_video="Prepare the video (%d frames)", tele="Download the app",
+        licence="Noncommercial use only",
         tele_btn="Python sources (.zip)",
         tele_txt="Standalone application, nothing else to install. It is not signed: on first launch, "
                  "**macOS** blocks it (System Settings › Privacy & Security › “Open Anyway”) "
@@ -103,7 +106,8 @@ def archive():
     """version de bureau : le moteur (qui est aussi le programme a fenetre), l'enumeration dont il tire son catalogue, un mode d'emploi"""
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
-        for f, nom in (("V0_FHT_PlayMorphisms.py",) * 2, ("V0_FHT_Enum.py",) * 2, ("README_desktop.txt", "README.txt")):
+        for f, nom in (("V0_FHT_PlayMorphisms.py",) * 2, ("V0_FHT_Enum.py",) * 2, ("README_desktop.txt", "README.txt"),
+                       ("LICENSE.md",) * 2):
             z.write(os.path.join(HERE, f), "PlayMorphisms/" + nom)
     return b.getvalue()
 
@@ -385,12 +389,14 @@ with droite.container(key="etat"):
         for nom_os, fichier in (("macOS (Apple Silicon)", "PlayMorphisms-macOS.zip"), ("Windows", "PlayMorphisms-Windows.exe"),
                                 ("Linux", "PlayMorphisms-Linux.tar.gz")):
             st.link_button(nom_os, RELEASE + fichier, use_container_width=True)
+        st.markdown("**[%s](%s)**" % (t["licence"], LICENCE))
         st.caption(t["tele_txt"])
         st.download_button(t["tele_btn"], archive(), "PlayMorphisms.zip", "application/zip", use_container_width=True)
         st.caption(t["tele_mob"])
 st.divider()
 st.caption(t["note"])
-st.markdown("<p style='text-align:center;font-size:.95rem'><b>%s</b> · Fractal Hyper-Trees</p>" % COPYRIGHT, unsafe_allow_html=True)
+st.markdown("<p style='text-align:center;font-size:.95rem'><b>%s</b> · Fractal Hyper-Trees · <a href='%s'>%s</a></p>"
+            % (COPYRIGHT, LICENCE, t["licence"]), unsafe_allow_html=True)
 if S.run:                                             # lecture automatique : un pas par passage
     time.sleep(ms / 1000.0)
     st.rerun()
