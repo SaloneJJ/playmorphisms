@@ -22,6 +22,7 @@ if "lang" not in S:                                   # langue : ?lang=en dans l
 st.set_page_config(page_title="PlayMorphisms — Fractal Hyper-Trees", page_icon="🌳", layout="wide")
 
 RELEASE = "https://github.com/SaloneJJ/playmorphisms/releases/latest/download/"
+COPYRIGHT = "© Jean-Jacques Salone 2026"
 MAXF = 300            # images gardees pour la video
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
@@ -134,7 +135,7 @@ h1, h2 = st.columns([6, 1])
 with h1:
     st.markdown("<h1 style='margin-bottom:0'>%s</h1><p style='font-size:1.25rem;margin:0.1rem 0 0.2rem'>%s</p>"
                 % (t["titre"], t["sous"]), unsafe_allow_html=True)
-    st.caption(t["sous2"])
+    st.caption(t["sous2"] + "  ·  " + COPYRIGHT)
 with h2:
     st.button("🌐 " + t["bouton_langue"], on_click=_basculer, use_container_width=True)
 st.markdown(f"[{t['retour']}]({t['site']})")
@@ -304,6 +305,7 @@ elif S.info:
 def dessin(f, n, counts, dpi=110):
     fig, ax = plt.subplots(figsize=(6.4, 6.4), dpi=dpi)
     f.draw(ax, "%s — %s %d" % (f.name, t["pas"], n) if n else f.name)
+    fig.text(0.99, 0.008, COPYRIGHT, ha="right", va="bottom", fontsize=7, color="0.45")
     return fig, ax
 
 
@@ -322,7 +324,7 @@ def texte_params(F):
 
 
 def rapport(F):
-    out = ["PlayMorphisms — JJ SALONE, FHT 2026", "", t["real"] + " : " + F.realization_str(), "", texte_params(F), "",
+    out = ["PlayMorphisms — " + COPYRIGHT, "", t["real"] + " : " + F.realization_str(), "", texte_params(F), "",
            t["traj"]]
     out += ["%d | %s | %d | %d | %d | %s" % l for l in S.log]
     return "\n".join(out) + "\n"
@@ -337,6 +339,7 @@ def video():
     with w.saving(fig, path, 80):
         for (f, n, counts) in S.frames:
             f.draw(ax, "%s — %s %d" % (f.name, t["pas"], n))
+            fig.text(0.99, 0.008, COPYRIGHT, ha="right", va="bottom", fontsize=7, color="0.45")
             w.grab_frame()
     plt.close(fig)
     return open(path, "rb").read()
@@ -386,7 +389,8 @@ with droite.container(key="etat"):
         st.download_button(t["tele_btn"], archive(), "PlayMorphisms.zip", "application/zip", use_container_width=True)
         st.caption(t["tele_mob"])
 st.divider()
-st.caption(t["note"] + "  ·  JJ SALONE, FHT 2026")
+st.caption(t["note"])
+st.markdown("<p style='text-align:center;font-size:.95rem'><b>%s</b> · Fractal Hyper-Trees</p>" % COPYRIGHT, unsafe_allow_html=True)
 if S.run:                                             # lecture automatique : un pas par passage
     time.sleep(ms / 1000.0)
     st.rerun()

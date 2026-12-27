@@ -21,5 +21,18 @@ except OSError:
 import V0_FHT_Enum                          # noqa: F401,E402  (catalogue ; import explicite pour PyInstaller)
 import V0_FHT_PlayMorphisms                 # noqa: E402
 
+COPYRIGHT = "\u00a9 Jean-Jacques Salone 2026"
+_figure = V0_FHT_PlayMorphisms.plt.figure
+
+
+def _figure_signee(*a, **k):
+    """la fenetre porte la mention de copyright (le moteur n'est pas modifie)"""
+    fig = _figure(*a, **k)
+    fig.text(0.995, 0.004, COPYRIGHT, ha="right", va="bottom", fontsize=8, color="0.4")
+    return fig
+
+
+V0_FHT_PlayMorphisms.plt.figure = _figure_signee
+
 if __name__ == "__main__":
     V0_FHT_PlayMorphisms.main()

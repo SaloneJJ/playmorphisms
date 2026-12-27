@@ -10,4 +10,4 @@ Streamlit app running on a server (Streamlit Community Cloud): nothing to instal
 
 Definitions: paper I, arXiv:2609.19895. Site: https://salonejj.github.io/
 
-JJ SALONE, FHT 2026.
+© Jean-Jacques Salone 2026 (JJ SALONE, FHT 2026).
