@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
     "fr": dict(
         titre="PlayMorphisms", sous="Les morphismes élémentaires des Fractal Hyper-Trees",
-        sous2="Ouvrir « Réglages » pour choisir le FHT de départ et les morphismes, puis avancer pas à pas.", reglages="Réglages", bouton_langue="English",
+        sous2="Choisir le FHT de départ et les morphismes dans les réglages, puis avancer pas à pas.", reglages="Réglages", bouton_langue="English",
         depart="FHT de départ", forme="Forme", cat="catalogue (v ≤ 5)", complet="graphe complet K_v",
         arete="arête unique St_v", chaine="niveau maximal (chaîne)", choix="FHT du catalogue", v="nombre de sommets v",
         morph="Morphismes tirés", etoile="agir aussi sur les descendants (versions étoilées)",
@@ -52,7 +52,7 @@ T = {
                 "composante dont l'hôte est un graphe complet : hachurée. Une couleur par niveau."),
     "en": dict(
         titre="PlayMorphisms", sous="The elementary morphisms of Fractal Hyper-Trees",
-        sous2="Open “Settings” to pick the starting FHT and the morphisms, then step forward.", reglages="Settings", bouton_langue="Français",
+        sous2="Pick the starting FHT and the morphisms in the settings, then step forward.", reglages="Settings", bouton_langue="Français",
         depart="Starting FHT", forme="Shape", cat="catalogue (v ≤ 5)", complet="complete graph K_v",
         arete="single edge St_v", chaine="maximal level (chain)", choix="FHT from the catalogue", v="number of vertices v",
         morph="Morphisms drawn", etoile="also act on descendants (starred versions)",
@@ -100,7 +100,10 @@ st.markdown("""<style>
 .st-key-barre [data-testid="stHorizontalBlock"],.st-key-fleches [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:.3rem}
 .st-key-barre [data-testid="stColumn"],.st-key-fleches [data-testid="stColumn"]{min-width:0!important;flex:1 1 0!important}
 .st-key-barre button{padding-left:.2rem;padding-right:.2rem;font-size:1.1rem}
-@media (max-width:640px){h1{font-size:1.7rem!important}}
+@media (max-width:640px){h1{font-size:1.7rem!important}
+ [data-testid="stColumn"]:has(.st-key-reglages){order:2}
+ [data-testid="stColumn"]:has(.st-key-dessin){order:1}
+ [data-testid="stColumn"]:has(.st-key-etat){order:3}}
 </style>""", unsafe_allow_html=True)
 h1, h2 = st.columns([6, 1])
 with h1:
@@ -110,8 +113,11 @@ with h1:
 with h2:
     st.button("🌐 " + t["bouton_langue"], on_click=_basculer, use_container_width=True)
 st.markdown(f"[{t['retour']}]({t['site']})")
-with st.expander("⚙ " + t["reglages"]):
-    ga, dr = st.columns(2)
+barre = st.container(key="barre")                    # place de la barre de boutons, remplie plus bas
+col_r, gauche, droite = st.columns([1.35, 3, 2])     # reglages | dessin | etat ; sur telephone : dessin, reglages, etat
+with col_r.container(key="reglages"):
+    ga = dr = st.container()
+    ga.markdown("#### ⚙ %s" % t["reglages"])
     ga.markdown("**%s**" % t["depart"])
     forme = ga.selectbox(t["forme"], ["catalogue", "complete", "edge", "max"],
                                  format_func=lambda k: {"catalogue": t["cat"], "complete": t["complet"],
@@ -247,7 +253,7 @@ def _redisposer():
         S.info = t["viol"] % S.fht.relayout(S.rng)
 
 
-with st.container(key="barre"):
+with barre:
     c1, c2, c3, c4, c5, c6 = st.columns(6)
 c1.button(t["un"], type="primary", use_container_width=True, help=t["a_un"], on_click=_un)
 c2.button(t["dix"], use_container_width=True, help=t["a_dix"], on_click=_dix)
@@ -318,11 +324,10 @@ fig.savefig(buf, format="png")
 plt.close(fig)
 png = buf.getvalue()
 nom = "PlayMorphisms_%s_%s%d" % (F.name, t["pas"], S.n)
-gauche, droite = st.columns([3, 2])
-with gauche:
+with gauche.container(key="dessin"):
     st.image(png, use_container_width=True)
     st.caption(t["legende"])
-with droite:
+with droite.container(key="etat"):
     st.subheader(t["etat"])
     m1, m2, m3 = st.columns(3)
     m1.metric(t["sommets"], F.v)
