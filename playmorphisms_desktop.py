@@ -11,15 +11,8 @@ if sys.stdout is None:                      # application sans console (Windows,
     sys.stdout = open(os.devnull, "w")
 if sys.stderr is None:
     sys.stderr = open(os.devnull, "w")
-dossier = os.path.join(os.path.expanduser("~"), "PlayMorphisms")
-try:
-    os.makedirs(dossier, exist_ok=True)
-    os.chdir(dossier)
-except OSError:
-    pass
-
-import V0_FHT_Enum                          # noqa: F401,E402  (catalogue ; import explicite pour PyInstaller)
-import V0_FHT_PlayMorphisms                 # noqa: E402
+import V0_FHT_Enum                          # noqa: F401  (catalogue ; import explicite pour PyInstaller)
+import V0_FHT_PlayMorphisms
 
 COPYRIGHT = "\u00a9 Jean-Jacques Salone 2026"
 import matplotlib.pyplot as _plt             # noqa: E402  (le moteur importe ce meme module dans sa fenetre)
@@ -35,6 +28,13 @@ def _figure_signee(*a, **k):
 
 
 _plt.figure = _figure_signee
+
+dossier = os.path.join(os.path.expanduser("~"), "PlayMorphisms")      # apres les imports : dossier des enregistrements
+try:
+    os.makedirs(dossier, exist_ok=True)
+    os.chdir(dossier)
+except OSError:
+    pass
 
 if __name__ == "__main__":
     V0_FHT_PlayMorphisms.main()
