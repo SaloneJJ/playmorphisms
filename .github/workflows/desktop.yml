@@ -1,0 +1,57 @@
+name: Desktop apps
+
+# Construit les applications autonomes (sans Python a installer) pour macOS, Windows et Linux,
+# et les attache a une "release" GitHub.  Declenche par une etiquette vX.Y (git tag v1.0 ; git push origin v1.0).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            asset: PlayMorphisms-macOS.zip
+          - os: windows-latest
+            asset: PlayMorphisms-Windows.exe
+          - os: ubuntu-latest
+            asset: PlayMorphisms-Linux.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip matplotlib pyinstaller
+      - name: Self-test of the engine
+        run: python V0_FHT_PlayMorphisms.py --png selftest.png --steps 5 --backend default
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --noconfirm --windowed --name PlayMorphisms playmorphisms_desktop.py
+          ditto -c -k --keepParent dist/PlayMorphisms.app "${{ matrix.asset }}"
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          pyinstaller --noconfirm --windowed --onefile --name PlayMorphisms playmorphisms_desktop.py
+          copy dist\PlayMorphisms.exe "${{ matrix.asset }}"
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          pyinstaller --noconfirm --windowed --onefile --name PlayMorphisms playmorphisms_desktop.py
+          tar -czf "${{ matrix.asset }}" -C dist PlayMorphisms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}

@@ -21,6 +21,7 @@ if "lang" not in S:                                   # langue : ?lang=en dans l
         S.lang = "fr"
 st.set_page_config(page_title="PlayMorphisms — Fractal Hyper-Trees", page_icon="🌳", layout="wide")
 
+RELEASE = "https://github.com/SaloneJJ/playmorphisms/releases/latest/download/"
 MAXF = 300            # images gardees pour la video
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
@@ -41,10 +42,12 @@ T = {
         traj="Trajectoire (pas | morphisme | v | profondeur | |E| | réalisation) :",
         enreg="Enregistrer", png="Image PNG", txt="Résultats (texte)", video="Télécharger la vidéo (GIF)",
         prep_video="Préparer la vidéo (%d images)", tele="Télécharger l'appli",
-        tele_btn="Version pour ordinateur (.zip)",
-        tele_txt="Pour Mac, Windows ou Linux : le programme d'origine, avec sa fenêtre. Il faut Python 3 et matplotlib "
-                 "(`pip install matplotlib`), puis `python3 V0_FHT_PlayMorphisms.py`. "
-                 "Sur téléphone ou tablette, rien à télécharger : dans le menu du navigateur, choisir "
+        tele_btn="Sources Python (.zip)",
+        tele_txt="Application autonome, sans rien d'autre à installer. Elle n'est pas signée : à la première ouverture, "
+                 "**macOS** la bloque (Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ») "
+                 "et **Windows** affiche un avertissement (« Informations complémentaires » › « Exécuter quand même »). "
+                 "Les fichiers enregistrés vont dans le dossier `PlayMorphisms` de votre dossier personnel.",
+        tele_mob="Téléphone ou tablette : rien à télécharger. Dans le menu du navigateur, choisir "
                  "« Ajouter à l'écran d'accueil » pour avoir l'icône de cette page.",
         rien="Aucun des morphismes cochés n'est possible ici.", aucun="Cochez au moins un morphisme.",
         etat="État", sommets="sommets", prof="profondeur", aretes="arêtes", aut="|Aut F|", orbites="orbites",
@@ -72,10 +75,12 @@ T = {
         traj="Trajectory (step | morphism | v | depth | |E| | realization):",
         enreg="Save", png="PNG image", txt="Results (text)", video="Download the video (GIF)",
         prep_video="Prepare the video (%d frames)", tele="Download the app",
-        tele_btn="Desktop version (.zip)",
-        tele_txt="For Mac, Windows or Linux: the original program, with its own window. It needs Python 3 and matplotlib "
-                 "(`pip install matplotlib`), then `python3 V0_FHT_PlayMorphisms.py`. "
-                 "On a phone or tablet there is nothing to download: in the browser menu, choose "
+        tele_btn="Python sources (.zip)",
+        tele_txt="Standalone application, nothing else to install. It is not signed: on first launch, "
+                 "**macOS** blocks it (System Settings › Privacy & Security › “Open Anyway”) "
+                 "and **Windows** shows a warning (“More info” › “Run anyway”). "
+                 "Saved files go to the `PlayMorphisms` folder of your home folder.",
+        tele_mob="Phone or tablet: nothing to download. In the browser menu, choose "
                  "“Add to Home screen” to get an icon for this page.",
         rien="None of the ticked morphisms is possible here.", aucun="Tick at least one morphism.",
         etat="State", sommets="vertices", prof="depth", aretes="edges", aut="|Aut F|", orbites="orbits",
@@ -374,8 +379,12 @@ with droite.container(key="etat"):
         else:
             st.download_button(t["video"], S.gif, nom + ".gif", "image/gif", use_container_width=True)
     with st.expander("⬇ " + t["tele"]):
-        st.markdown(t["tele_txt"])
+        for nom_os, fichier in (("macOS (Apple Silicon)", "PlayMorphisms-macOS.zip"), ("Windows", "PlayMorphisms-Windows.exe"),
+                                ("Linux", "PlayMorphisms-Linux.tar.gz")):
+            st.link_button(nom_os, RELEASE + fichier, use_container_width=True)
+        st.caption(t["tele_txt"])
         st.download_button(t["tele_btn"], archive(), "PlayMorphisms.zip", "application/zip", use_container_width=True)
+        st.caption(t["tele_mob"])
 st.divider()
 st.caption(t["note"] + "  ·  JJ SALONE, FHT 2026")
 if S.run:                                             # lecture automatique : un pas par passage

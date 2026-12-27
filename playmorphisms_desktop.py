@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Lanceur de la version autonome de PlayMorphisms (JJ SALONE, FHT 2026).
+Empaquete par PyInstaller (.github/workflows/desktop.yml) : aucune installation de Python n'est demandee.
+Le moteur V0_FHT_PlayMorphisms.py n'est pas modifie.  Les fichiers enregistres (PNG, video, texte) vont dans
+le dossier PlayMorphisms du dossier personnel."""
+import os
+import sys
+
+if sys.stdout is None:                      # application sans console (Windows, macOS)
+    sys.stdout = open(os.devnull, "w")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w")
+dossier = os.path.join(os.path.expanduser("~"), "PlayMorphisms")
+try:
+    os.makedirs(dossier, exist_ok=True)
+    os.chdir(dossier)
+except OSError:
+    pass
+
+import V0_FHT_Enum                          # noqa: F401,E402  (catalogue ; import explicite pour PyInstaller)
+import V0_FHT_PlayMorphisms                 # noqa: E402
+
+if __name__ == "__main__":
+    V0_FHT_PlayMorphisms.main()
