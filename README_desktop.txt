@@ -1,0 +1,13 @@
+PlayMorphisms -- desktop version (Mac, Windows, Linux)
+JJ SALONE, FHT 2026.  Definitions: paper I, arXiv:2609.19895.  Online version: https://playmorphisms.streamlit.app/
+
+Requirements: Python 3.9 or later, and matplotlib  (pip install matplotlib).
+Keep the two .py files in the same folder, then run:
+
+    python3 V0_FHT_PlayMorphisms.py
+
+(on Windows:  py V0_FHT_PlayMorphisms.py).   Options:  python3 V0_FHT_PlayMorphisms.py --help
+
+---
+Version de bureau. Il faut Python 3.9 ou plus récent et matplotlib (pip install matplotlib).
+Gardez les deux fichiers .py dans le même dossier, puis lancez : python3 V0_FHT_PlayMorphisms.py

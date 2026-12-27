@@ -6,6 +6,7 @@ Streamlit app running on a server (Streamlit Community Cloud): nothing to instal
 - `streamlit_app.py` : interface (French / English, `?lang=en`).
 - `V0_FHT_PlayMorphisms.py` : engine of the FHT programme, unchanged.
 - `catalogue_v5.json` : the FHTs with at most 5 vertices.
+- `V0_FHT_Enum.py`, `README_desktop.txt` : with the engine, the desktop version offered for download in the app.
 
 Definitions: paper I, arXiv:2609.19895. Site: https://salonejj.github.io/
 
