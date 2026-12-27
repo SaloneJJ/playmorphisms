@@ -23,7 +23,7 @@ st.set_page_config(page_title="PlayMorphisms — Fractal Hyper-Trees", page_icon
 
 RELEASE = "https://github.com/SaloneJJ/playmorphisms/releases/latest/download/"
 COPYRIGHT = "© Jean-Jacques Salone 2026"
-LICENCE = "https://github.com/SaloneJJ/playmorphisms/blob/main/LICENSE.md"
+LICENCE = "https://github.com/SaloneJJ/playmorphisms/blob/main/NOTICE.md"
 MAXF = 300            # images gardees pour la video
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
@@ -107,7 +107,7 @@ def archive():
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
         for f, nom in (("V0_FHT_PlayMorphisms.py",) * 2, ("V0_FHT_Enum.py",) * 2, ("README_desktop.txt", "README.txt"),
-                       ("LICENSE.md",) * 2):
+                       ("LICENSE.md",) * 2, ("NOTICE.md",) * 2):
             z.write(os.path.join(HERE, f), "PlayMorphisms/" + nom)
     return b.getvalue()
 

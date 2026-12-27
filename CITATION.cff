@@ -7,7 +7,7 @@ authors:
     given-names: Jean-Jacques
     orcid: "https://orcid.org/0009-0001-1033-5694"
     affiliation: "CRREF, INSPE of the Académie de la Guadeloupe, University of the Antilles"
-version: v1.3
+version: v1.4
 date-released: 2026-12-26
 license: PolyForm-Noncommercial-1.0.0
 repository-code: "https://github.com/SaloneJJ/playmorphisms"

@@ -12,7 +12,7 @@ Definitions: paper I, arXiv:2609.19895. Site: https://salonejj.github.io/
 
 ## License
 
-PolyForm Noncommercial License 1.0.0 (`LICENSE.md`): free for any noncommercial use, including teaching and public
+PolyForm Noncommercial License 1.0.0 (`LICENSE.md`, summary in `NOTICE.md`): free for any noncommercial use, including teaching and public
 research; commercial use is not allowed.
 
 © Jean-Jacques Salone 2026 (JJ SALONE, FHT 2026).
