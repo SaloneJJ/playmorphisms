@@ -23,6 +23,9 @@ jobs:
           - os: ubuntu-latest
             asset: PlayMorphisms-Linux.tar.gz
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"          # la console de Windows (cp1252) ne sait pas ecrire les lettres grecques du journal
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
